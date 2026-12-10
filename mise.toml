@@ -40,7 +40,7 @@ skills.fetch = false
 
 [tools]
 node = "latest"   # runs cf, an npm package (a walked repo runs its wrangler on its own node)
-usage = { version = "7.3.0", workflow = "publish-cli.yml" }    # --help and tab-completion for the tasks' flags
+usage = { version = "latest", workflow = "publish-cli.yml" }    # --help and tab-completion for the tasks' flags
 goreleaser = "latest"   # the release's binaries (.goreleaser.yaml)
 "npm:cf" = "latest"   # Cloudflare's own CLI: the walk asks it about a repo's cf login and its Workers Builds builds
 

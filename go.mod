@@ -2,7 +2,7 @@ module github.com/joeblew999/mise-cloudflare
 
 go 1.26.0
 
-toolchain go1.27.3
+toolchain go1.27.5
 
 require (
 	github.com/joeblew999/mise-check v0.4.35

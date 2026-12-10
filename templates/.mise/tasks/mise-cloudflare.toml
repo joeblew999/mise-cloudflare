@@ -8,7 +8,7 @@
 
 ["cloudflare"]
 description = "Start here: what's done for this Worker, and what to run next (mise run cloudflare:show-help: every command)"
-tools = { "npm:cf" = "1.0.0-beta.26", gh = "2.103.0" }
+tools = { "npm:cf" = "latest", gh = "latest" }
 usage = 'flag "--json" help="one JSON document on stdout, instead of text"'
 run = 'mise-cloudflare{% if usage.json %} --json{% endif %}'
 
@@ -23,7 +23,7 @@ run = 'mise-cloudflare check{% if usage.json %} --json{% endif %}'
 
 ["cloudflare:show"]
 description = "What's done for this Worker, and what to run next"
-tools = { "npm:cf" = "1.0.0-beta.26", gh = "2.103.0" }
+tools = { "npm:cf" = "latest", gh = "latest" }
 usage = 'flag "--json" help="one JSON document on stdout, instead of text"'
 run = 'mise-cloudflare show{% if usage.json %} --json{% endif %}'
 
@@ -43,7 +43,7 @@ run = 'mise-cloudflare deploy{% for a in usage.args %} "{{a}}"{% endfor %}'
 
 ["cloudflare:connect-github"]
 description = "Cloudflare deploys every push: a preview for every pull request, then production (--staging main for staging, --off to stop)"
-tools = { "npm:cf" = "1.0.0-beta.26", gh = "2.103.0" }
+tools = { "npm:cf" = "latest", gh = "latest" }
 usage = 'flag "--off" help="turn it off: the Workers Builds setup and the previews resources deleted"; flag "--branch <branch>" help="the branch whose pushes deploy production (default the default branch of the repository, or production with --staging)"; flag "--staging <branch>" help="a staging branch, whose pushes deploy the wrangler environment env.staging"; flag "--build <command>" help="the build command (default installing from the lockfile: npm ci, …)"; flag "--json" help="one JSON document on stdout, instead of text"'
 run = 'mise-cloudflare connect-github{% if usage.off %} --off{% endif %}{% if usage.branch %} --branch "{{usage.branch}}"{% endif %}{% if usage.staging %} --staging "{{usage.staging}}"{% endif %}{% if usage.build %} --build {% if os() == "windows" %}"{{usage.build}}"{% else %}{{usage.build | quote}}{% endif %}{% endif %}{% if usage.json %} --json{% endif %}'
 
@@ -68,7 +68,7 @@ run = 'mise-cloudflare delete{% if usage.yes %} --yes{% endif %}'
 
 ["cloudflare:logout"]
 description = "The repo's Cloudflare logins logged out and deleted: wrangler's, and cf's for Workers Builds"
-tools = { "npm:cf" = "1.0.0-beta.26" }
+tools = { "npm:cf" = "latest" }
 run = "mise-cloudflare logout"
 
 ["cloudflare:clean"]
